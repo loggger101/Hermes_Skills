@@ -31,7 +31,7 @@ The methods are the ones that show up in the user's `for-econ-space-pipeline` st
 
 | paradigm | computes | accuracy | speed | use it for | example lib in the list |
 |---|---|---|---|---|---|
-| **Closed-form patched conics** | Δv budget, transfer time, launch window (phase angle), rendezvous geometry | low-med (two-body + SOI patches) | instant (analytic) | ranking many targets by reachability/cost; the economicspace default | hand-coded in `calc.py` (`asteroid_transfer_dv_km_s`) |
+| **Closed-form patched conics** | Δv budget, transfer time, launch window (phase angle), rendezvous geometry | low-med (two-body + SOI patches) | instant (analytic) | ranking many targets by reachability/cost; the economicspace default | hand-coded in spacemission's `calc.py` (`asteroid_transfer_dv_km_s`) |
 | **Numerical propagation** (RK4 / SGP4 / Gauss-Jackson) | precise state at any epoch, access windows, orbit determination | high (full force model) | fast-ish (per-step integration) | validating a closed-form number; exact phase angles; TLE-based passes | brahe (`propagators`, `integrators`), skyfield (DE ephemerides) |
 | **Successive convexification** (SCvx / SCVX) | optimal thrust profile under constraints (fuel-optimal, time-optimal, LOS/obstacle) | high (solves the actual OCP) | slow (iterative NLP loop) | designing a specific maneuver's control law; low-thrust trajectory shaping | OpenSCvx (JAX + CVXPY) |
 | **Parallel global multiobjective optimization** | Pareto front over many design variables, robustness under uncertainty | depends on inner model | very fast at scale (island model, GPU) | "what's the best mission given N uncertain parameters"; campaign sweeps | pygmo/pagmo (ESA), mesa (agent-based variant) |
@@ -73,7 +73,7 @@ The methods are the ones that show up in the user's `for-econ-space-pipeline` st
 - **Strength:** launch dispersion / reliability / aeroheating — the atmospheric + rotational regime closed-form conics can't touch.
 - **Weakness:** it's a *forward simulator*, not an optimizer; GPL-3.0; stale (last push Jul 2025); Windows stats module degrades to single-threaded without Ray.
 
-### Measured ground truth from economicspace's own audit (research/starred-repos/)
+### Measured ground truth from economicspace's own audit (loggger101/starred-repos)
 
 Before deciding anything, the repo validated its closed-form estimator against a **numerical Izzo-Lambert porkchop oracle** (`orbital.py` + `probe_lambert.py`, 10,874 bodies):
 
@@ -125,7 +125,7 @@ Verified 2026-09 from source of duncaneddy/brahe, nyx-space/nyx, OpenSCvx/OpenSC
 
 | repo | paradigm(s) | notes |
 |---|---|---|
-| calc.py (economicspace, hand-coded) | closed-form patched conics + Tsiolkovsky rocket eq | the baseline; bit-identity discipline |
+| `calc.py` (spacemission, economicspace's Stage 4; hand-coded) | closed-form patched conics + Tsiolkovsky rocket eq | the baseline; bit-identity discipline |
 | duncaneddy/brahe | numerical propagation (RK4/SGP4), orbit determination, frames/time/EOP, **SBDB/Horizons/SPICE/Celestrak data** | MIT, pip-installable — top cross-check + catalog-enrichment pick |
 | skyfielders/python-skyfield | DE ephemerides (numerical positions) | MIT, numpy-only dep |
 | OpenSCvx/OpenSCvx | successive convexification (JAX+CVXPY) | Apache-2.0; heavy GPU dep chain |

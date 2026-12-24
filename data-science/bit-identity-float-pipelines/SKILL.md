@@ -18,7 +18,7 @@ metadata:
 
 ## What This Skill Does
 
-For projects that defend releases by **exact float hashes** (bit-identity) rather than tolerance. Distilled from the economicspace pipeline's CLAUDE.md; the lessons transfer to any pipeline where "the number didn't move" must be *proven*, not assumed.
+For projects that defend releases by **exact float hashes** (bit-identity) rather than tolerance. Distilled from the economicspace pipeline's CLAUDE.md (the rules now live in spacemission's); the lessons transfer to any pipeline where "the number didn't move" must be *proven*, not assumed.
 
 # Bit-Identity Float Pipelines & Verification Discipline
 

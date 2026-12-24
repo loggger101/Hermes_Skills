@@ -79,7 +79,7 @@ Format: `- \`skill-name\` — description _(category)_. Regenerate with `python 
 - `bit-identity-float-pipelines` — Verify correctness via exact float hashes / bit-identity _(data-science)_
 - `build-systems-data` — Data build systems: orchestration, versioning, CSV at scale _(data-science)_
 - `duckdb-querying` — Query CSV/Parquet/S3 data ad-hoc via DuckDB Friendly SQL _(data-science)_
-- `economicspace-pipeline` — Use on economicspace (asteroid-mining pipeline) _(data-science)_
+- `economicspace-pipeline` — Use on economicspace + sister repos (asteroid mining) _(data-science)_
 - `enricher-pipeline-architecture` — Layered enricher pipelines: types, tools, two phases _(data-science)_
 - `evolutionary-ml` — Evolutionary ML: GA, NEAT, tournaments, parallel eval _(data-science)_
 - `experiment-design` — A/B test design: metrics, sample size, duration _(data-science)_

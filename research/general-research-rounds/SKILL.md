@@ -22,7 +22,7 @@ Runs a source-anchoring round on the `General_Research` registry repo: picks una
 
 Use when running (or resuming) a General_Research source-anchoring round — including picking up verified-but-unregistered anchors recorded in memory at the end of an interrupted round. The standing task: each turn ends with a committed round or an explicit blocker statement.
 
-Standing multi-round task: anchor every load-bearing number in the user's `economicspace`, `spacecost` and `AsteroidCatalog` repos with sources that are actually accessible from this machine, registered in the `General_Research` registry repo.
+Standing multi-round task: anchor every load-bearing number in the user's `spacecost`, `spacevalue`, `spacemission` and `AsteroidCatalog` repos (`economicspace` pins them and holds almost none itself) with sources that are actually accessible from this machine, registered in the `General_Research` registry repo.
 
 ## Repo layout
 

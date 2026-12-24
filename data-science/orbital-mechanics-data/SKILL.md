@@ -453,7 +453,7 @@ The patched-conic approximation in detail — what it gives you, where it breaks
 
 **The economicspace use case:**
 
-- Asteroid-mining profitability across **seven delivery destinations** (earth_surface, leo, geo, cislunar, lunar_surface, mars_orbit, mars_surface): which bodies are profitable to reach from Earth, given delta-v costs, mineral content, and transport economics.
+- Asteroid-mining profitability across **eight delivery destinations** (earth_surface, leo, gto, geo, cislunar, lunar_surface, mars_orbit, mars_surface): which bodies are profitable to reach from Earth, given delta-v costs, mineral content, and transport economics.
 - Patched conics is the right approximation: the transfer is Earth SOI → heliocentric → target SOI (Mars destinations terminate at 1.524 AU as a separate leg), with patches at the boundaries. The delta-v cost is computed from the patched-conic transfer; which apsis to rendezvous at and whether aerocapture pays are SEARCHED per asteroid, not assumed.
 - The prospecting model adds economics on top of the orbital mechanics: mineral prices (per destination — in-space utility + launch-cost-avoided), transport costs, demand/market saturation, accessibility. The orbital mechanics gives the delta-v; the economics gives the profit.
 
