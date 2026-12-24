@@ -19,7 +19,7 @@ in the `economicspace-pipeline` skill:
 | 3 transportation | `modules/transportation.py` | adapter over **spacecost**: launch / propellant / dv-segment / ops costs, fuel priced from the recorded snapshot `fuel-2026-10-17`; spacecost carries the literature-cited dv segment table (GEO, Mars MOI, NEA->NRHO Oberth capture) |
 | 4 calc | `modules/calc.py` | adapter over **spacemission** (loggger101/spacemission): rocket equation + cost cascade -> ranked profitability table. **Already hand-codes its own patched-conic / Hohmann dv** (`asteroid_transfer_dv_km_s(a_au,e,i_deg)`, canonical-unit heliocentric transfer, `synodic_period_yr`) |
 
-Current deps (`requirements.txt`, 2026-10-26): `requests pandas numpy tqdm` plus spacecost, spacevalue and spacemission pinned
+Current deps (`requirements.txt`, 2026-12-24): `requests pandas numpy tqdm` plus spacecost, spacevalue and spacemission pinned
 by git tag (+ streamlit for the UI). yfinance is no longer one: quotes are recorded in spacecost/spacevalue.
 **None of the 17 starred repos are imported yet.** So this is a "what could plug in where"
 survey (as of 2026-10-26 the only borrowed code is root `orbital.py`'s `elements_to_state`, adapted from
