@@ -15,7 +15,7 @@ metadata:
 
 ## What This Skill Does
 
-Describes the discipline that lets repos that feed each other (a data builder, a cost library, a model) depend on each other without drifting: **publish frozen artifacts, stamp them with a contract version, pin consumers to a tag, and check the pins mechanically.** The examples are the owner's space-economics stack (AsteroidCatalog to economicspace, spacecost to economicspace).
+Describes the discipline that lets repos that feed each other (a data builder, a cost library, a model) depend on each other without drifting: **publish frozen artifacts, stamp them with a contract version, pin consumers to a tag, and check the pins mechanically.** The examples are the owner's space-economics stack (AsteroidCatalog, spacecost, spacevalue and spacemission, each pinned by economicspace).
 
 ## When to Use
 

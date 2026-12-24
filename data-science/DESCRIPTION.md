@@ -12,7 +12,7 @@ Data science workflows and tools.
 - [`bit-identity-float-pipelines`](./bit-identity-float-pipelines/SKILL.md) — Verify correctness via exact float hashes / bit-identity
 - [`build-systems-data`](./build-systems-data/SKILL.md) — Data build systems: orchestration, versioning, CSV at scale
 - [`duckdb-querying`](./duckdb-querying/SKILL.md) — Query CSV/Parquet/S3 data ad-hoc via DuckDB Friendly SQL
-- [`economicspace-pipeline`](./economicspace-pipeline/SKILL.md) — Use on economicspace (asteroid-mining pipeline)
+- [`economicspace-pipeline`](./economicspace-pipeline/SKILL.md) — Use on economicspace + sister repos (asteroid mining)
 - [`enricher-pipeline-architecture`](./enricher-pipeline-architecture/SKILL.md) — Layered enricher pipelines: types, tools, two phases
 - [`evolutionary-ml`](./evolutionary-ml/SKILL.md) — Evolutionary ML: GA, NEAT, tournaments, parallel eval
 - [`experiment-design`](./experiment-design/SKILL.md) — A/B test design: metrics, sample size, duration

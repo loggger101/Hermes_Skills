@@ -2,7 +2,7 @@
 
 This document maps the relationship network between all **256 Hermes skills** in this repository. It is generated from the `related_skills` field in each skill's frontmatter.
 
-**Network stats:** 827 `related_skills` cross-references across 256 skills (2 skills list no `related_skills` of their own).
+**Network stats:** 829 `related_skills` cross-references across 256 skills (2 skills list no `related_skills` of their own).
 
 ## Hub Skills (referenced by 2+ other skills)
 
@@ -28,12 +28,12 @@ These are the core skills that serve as building blocks, referenced by many othe
 | `plan` | 9 | brainstorming, executing-plans, hermes-agent-skill-authoring, requesting-code-review, research-paper-writing, simplify-code, spike, systematic-debugging, test-driven-development |
 | `space-data-pipelines` | 9 | astro-library-notes, cron-pipeline-watchdog, duckdb-querying, enricher-pipeline-architecture, gis-spatial-analysis, lunar-gis-projections, open-data-catalog-sources, pinned-data-contracts, polars-pipelines |
 | `arxiv` | 8 | grounded-citations, literature-review, llm-wiki, mattpocock-research, paper-citation-workflow, pubmed-database, qmd, research-paper-writing |
+| `bit-identity-float-pipelines` | 8 | astro-library-notes, economicspace-pipeline, one-authority-per-fact, physics-simulation, pinned-data-contracts, polars-pipelines, python-numerics-gotchas, z3-solver |
 | `grilling-interview` | 8 | brainstorming, conversation-to-spec, issue-triage-state-machine, mental-models, multi-agent-deliberation, one-three-one-rule, skill-flow-router, wayfinder-map-planning |
 | `hermes-agent-skill-authoring` | 8 | cron-config-authoring, cross-harness-skill-porting, doc-coauthoring, hermes-extensions, mattpocock-code-review, mattpocock-writing-for-agents, skill-intake-and-release, skill-library-audits |
 | `mattpocock-code-review` | 8 | mattpocock-diagnosing-bugs, mattpocock-evidence-driven, mattpocock-security-review, mattpocock-spec-driven-development, mattpocock-subagent-driven-development, mattpocock-tdd, mattpocock-to-tickets, receiving-code-review |
 | `mattpocock-security-review` | 8 | application-threat-model, failure-signal-audit, mattpocock-code-review, mattpocock-evidence-driven, mattpocock-spec-driven-development, rest-api-client, security-audit, semgrep-rule-creator |
 | `astro-toolkit-selection` | 7 | astro-library-notes, economicspace-pipeline, lunar-gis-projections, optimization-modeling-pyomo, rust-crate-picks, space-data-pipelines, space-mission-computation-paradigms |
-| `bit-identity-float-pipelines` | 7 | astro-library-notes, one-authority-per-fact, physics-simulation, pinned-data-contracts, polars-pipelines, python-numerics-gotchas, z3-solver |
 | `github-auth` | 7 | github-code-review, github-issues, github-pr-workflow, github-repo-management, mattpocock-gh-fix-ci, mattpocock-yeet, wizard |
 | `mattpocock-domain-modeling` | 7 | issue-triage-state-machine, living-docs-governance, mattpocock-codebase-design, mattpocock-handoff, mattpocock-spec-driven-development, mattpocock-to-tickets, mattpocock-writing-for-agents |
 | `research-paper-writing` | 7 | ai-research-integrity, autoreason-refinement, conference-review-criteria, grounded-citations, human-evaluation-design, ml-experiment-patterns, paper-citation-workflow |
@@ -117,6 +117,7 @@ These are the core skills that serve as building blocks, referenced by many othe
 | `mattpocock-yeet` | 3 | agent-oss-contributions, mattpocock-finishing-a-development-branch, mattpocock-using-git-worktrees |
 | `meeting-action-items` | 3 | decision-questionnaire, document-to-action-items, teams-meeting-pipeline |
 | `one-authority-per-fact` | 3 | ci-gate-design, pinned-data-contracts, repo-agent-instructions |
+| `pinned-data-contracts` | 3 | ci-gate-design, economicspace-pipeline, open-data-catalog-sources |
 | `repowise` | 3 | architecture-metrics, fastmcp, repo-atlas |
 | `scholar-evaluation` | 3 | ai-research-integrity, conference-review-criteria, human-evaluation-design |
 | `serving-llms-vllm` | 3 | llama-cpp, unsloth-gguf, weights-and-biases |
@@ -160,7 +161,6 @@ These are the core skills that serve as building blocks, referenced by many othe
 | `one-three-one-rule` | 2 | mental-models, multi-agent-deliberation |
 | `open-data-catalog-sources` | 2 | lunar-gis-projections, space-data-pipelines |
 | `opencode` | 2 | claude-code, hermes-agent |
-| `pinned-data-contracts` | 2 | ci-gate-design, open-data-catalog-sources |
 | `ponytail` | 2 | rust-crate-picks, simplify-code |
 | `pubmed-database` | 2 | bioinformatics, gget |
 | `python-debugpy` | 2 | node-inspect-debugger, python-toolchain-notes |
@@ -185,6 +185,6 @@ No skill is fully standalone: every skill either lists `related_skills` or is re
 
 ## Related Skills Validation
 
-All 827 `related_skills` references in the repository resolve to existing in-repo skills. Verified against 256 unique skill names.
+All 829 `related_skills` references in the repository resolve to existing in-repo skills. Verified against 256 unique skill names.
 
 ---

@@ -8,17 +8,18 @@ what is actually useful to wire in vs. what is a dead end.
 ## The pipeline it maps onto
 
 economicspace = `~/OneDrive/Documents/GitHub/economicspace` (GitHub loggger101/economicspace).
-Four stages, hand off via CSVs on disk. Since master v1.59.0 (2026-10-26) the first three
-install pinned inputs built in other repos, and no stage fetches a live price:
+Four stages, hand off via CSVs on disk. Every stage is now a thin adapter over a pinned release of
+another repo (Stage 4 since master v1.105.0), and no stage fetches a live price. The current pins are
+in the `economicspace-pipeline` skill:
 
 | stage | module | does |
 |---|---|---|
 | 1 catalog | `modules/catalog.py` | install a pinned AsteroidCatalog release (built there from JPL SBDB + MP3C + SsODNet ssoBFT + NEOWISE IR diameters/albedos) |
-| 2 mineral_value | `modules/mineral_value.py` | install a pinned **spacevalue** price release (`prices-2026-10-07`); spacevalue (loggger101/spacevalue) prices the minerals each body contains (+ densities) at each destination from a recorded quote snapshot |
-| 3 transportation | `modules/transportation.py` | adapter over **spacecost** (`v0.14.0`): launch / propellant / dv-segment / ops costs, fuel priced from the recorded snapshot `fuel-2026-10-17`; spacecost carries the literature-cited dv segment table (GEO, Mars MOI, NEA->NRHO Oberth capture) |
-| 4 calc | `modules/calc.py` | rocket equation + cost cascade -> ranked profitability table. **Already hand-codes its own patched-conic / Hohmann dv** (`asteroid_transfer_dv_km_s(a_au,e,i_deg)`, canonical-unit heliocentric transfer, `synodic_period_yr`) |
+| 2 mineral_value | `modules/mineral_value.py` | install a pinned **spacevalue** price release; spacevalue (loggger101/spacevalue) prices the minerals each body contains (+ densities) at each destination from a recorded quote snapshot |
+| 3 transportation | `modules/transportation.py` | adapter over **spacecost**: launch / propellant / dv-segment / ops costs, fuel priced from the recorded snapshot `fuel-2026-10-17`; spacecost carries the literature-cited dv segment table (GEO, Mars MOI, NEA->NRHO Oberth capture) |
+| 4 calc | `modules/calc.py` | adapter over **spacemission** (loggger101/spacemission): rocket equation + cost cascade -> ranked profitability table. **Already hand-codes its own patched-conic / Hohmann dv** (`asteroid_transfer_dv_km_s(a_au,e,i_deg)`, canonical-unit heliocentric transfer, `synodic_period_yr`) |
 
-Current deps (`requirements.txt`, 2026-10-26): `requests pandas numpy tqdm` plus spacecost and spacevalue pinned
+Current deps (`requirements.txt`, 2026-12-24): `requests pandas numpy tqdm` plus spacecost, spacevalue and spacemission pinned
 by git tag (+ streamlit for the UI). yfinance is no longer one: quotes are recorded in spacecost/spacevalue.
 **None of the 17 starred repos are imported yet.** So this is a "what could plug in where"
 survey (as of 2026-10-26 the only borrowed code is root `orbital.py`'s `elements_to_state`, adapted from
@@ -75,7 +76,7 @@ The list contains five genuinely different ways to compute trajectories/dv/windo
 interchangeable. Full decision guide lives in the `astro-toolkit-selection` skill;
 summary here:
 
-1. **Closed-form patched conics** (economicspace's own `calc.py`): analytic two-body + SOI
+1. **Closed-form patched conics** (economicspace's Stage 4, spacemission's `calc.py`): analytic two-body + SOI
    patches -> instant, bit-reproducible dv budget + transfer time + phase angle. Right for
    ranking thousands of targets. Weakness: no third-body/perturbation fidelity.
 2. **Numerical propagation** (brahe RK4/SGP4, skyfield DE ephemerides): integrate the real force
@@ -196,6 +197,6 @@ Per-repo action items beyond "wire in" — what each would actually do here and 
 | astroquery | SDSS cross-survey at scale: manual spot check found ~34% albedo disagreement between surveys — turn it into a per-body provenance column for every body in the SDSS footprint, converting the 90.2%-albedo-assumed problem from population statistic to per-row uncertainty flags (natural input to the pymc layer). | Batch queries; cache results as CSV like other stage-1 data |
 | pymc | Uncertainty layer on `comp_*` / price elasticities with engine selection: NUTS MCMC for a handful of load-bearing global constants (exact-ish posteriors, high cost); ADVI variational inference for per-body `comp_*` at ~1.5M-row scale (fast approximate). Both PyTensor-based; heavy dep chain — gated + pinned in both requirements files. | Do NOT run NUTS per body; that's the engine-selection trap |
 | Pyomo (+ COIN-OR) | MIQP fleet-allocation study: "which subset of top-N candidates maximizes net value under N launches/yr and fleet bounds" — calc.py's per-row outputs are exactly the coefficient vector. One-off research script unless a result is promoted into stage 4. | BSD-3 (COIN-OR); solver choice matters more than modeling layer here |
-| z3 | Invariant proofs for harness structure, one-time + re-run on schema changes: preflight covers every destination pair; mass-ledger identity over config space; window_phasing_au total across all seven destinations. Empirical checks catch data regressions; a proof catches the structural class calc 1.19.2 just fixed (a conditional naming one member of a set instead of asking the set). | MIT; no runtime cost — proofs run at build/verify time only |
-| mesa | Market-dynamics sandbox: competing-firm agents against static saturation constants; stress-tests geo's role as the smallest in-space market (40,000 kg/yr anchor) from a fixed number into a process. Long-term research item, not pipeline work. | Agent-based emergent dynamics — different paradigm entirely |
+| z3 | Invariant proofs for harness structure, one-time + re-run on schema changes: preflight covers every destination pair; mass-ledger identity over config space; window_phasing_au total across all eight destinations. Empirical checks catch data regressions; a proof catches the structural class calc 1.19.2 just fixed (a conditional naming one member of a set instead of asking the set). | MIT; no runtime cost — proofs run at build/verify time only |
+| mesa | Market-dynamics sandbox: competing-firm agents against static saturation constants; stress-tests geo's role as the smallest orbital market (44,600 kg/yr anchor) from a fixed number into a process. Long-term research item, not pipeline work. | Agent-based emergent dynamics — different paradigm entirely |
 | polars | Already evaluated: Parquet-instead-of-CSV for catalog measured 19.7 s → 2.1 s and DECLINED (changes Module 1's output contract; no measurable cell movement). Revisit only if the CSV writer itself ever becomes a bottleneck. | Closed, not deferred — see defect-classes ref "Measured and declined" |

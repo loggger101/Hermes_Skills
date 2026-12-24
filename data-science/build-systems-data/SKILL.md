@@ -224,9 +224,11 @@ For projects that produce data cumulatively (each run adds to a growing dataset)
 
 ## The economicspace Master-File Pattern
 
-A real pattern from economicspace: 4 modules concatenated into one ~9600-line `master.py`, with version stamping, production-run orchestration, and a CSV output at scale (1.5M+ rows).
+A real pattern from economicspace, which used it until its master v1.57.0: 4 modules concatenated into one ~9600-line `master.py`, with version stamping, production-run orchestration, and a CSV output at scale (1.5M+ rows).
 
-**Why concatenation here:**
+It has since been replaced. `master.py` is now a small hand-written shim that imports the modules and refuses a name two of them define differently, which removes the stale-assembly and silent-duplicate failures listed below. Prefer that where the consumer can import a package; concatenate only when the artifact must be a single file.
+
+**Why concatenation, when it was used:**
 
 - 4 modules (prospecting logic, economics, orbital mechanics, output/write) developed and tested independently.
 - The production run is a single artifact — one file, runnable without assembling at runtime, deployable as one unit.
