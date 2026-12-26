@@ -1,6 +1,6 @@
 # Defect classes, code traps & performance (economicspace)
 
-The failure shapes that kept coming back in the model, each of which has cost someone a day. The code they name lives in spacemission (and, for the cargo valuation, `spacevalue.cargo`); its `CLAUDE.md` (Code traps, Measured and declined) is the current list and wins over this page. Read before optimising anything or re-introducing a trap.
+The failure shapes that kept coming back in the model, each of which has cost someone a day. The code they name lives in spacemission; its `CLAUDE.md` (Code traps, Measured and declined) is the current list and wins over this page. Read before optimising anything or re-introducing a trap.
 
 > **Re-checked 2026-12-24** against spacemission `v0.1.0` (calc 1.50.0). The defect classes, the refusals and the traps stand. Branch-and-bound and a native CSV writer have since shipped, and the Rust engine does most of the work the timings below measured in Python: read them as reasons, not as today's costs.
 
