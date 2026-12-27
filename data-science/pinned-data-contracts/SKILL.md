@@ -30,7 +30,7 @@ Describes the discipline that lets repos that feed each other (a data builder, a
 - **Publish gates**: the release command refuses on missing sources, shrinkage, duplicate IDs or physically impossible values; a failed gate publishes nothing.
 - **Data contract = a `pipeline_version`**: consumers refuse an artifact whose contract is not theirs, and verify every byte against its sha256 before replacing anything on disk.
 - **Bit-identity where it can be promised, tolerance where it cannot**: promise byte-identical tables on every platform; promise a summary with `exp()` in it only to a few ULP, checked on a recorded reference platform in CI. Two builds on the same library versions eleven hours apart differed in the last bit on 74,414 diameters and 124,109 masses, so compare releases **by value with a tolerance, never by hash**.
-- **Pins in code and prose, checked**: a pin typed in seven places needs a check that fails when they disagree (and a check that covers the prose copies).
+- **One typed pin, checked**: type the tag once, in the file that installs it, have the code read it there and the prose name that file, and add a check that fails on a second copy (economicspace since 2026-12-26; a pin was typed in five places before). Where a copy cannot be avoided, the check compares every copy, prose included.
 - **Deterministic analyses**: pin the catalog tag in config, sha256-check inputs, seed one RNG, and compare a full CI run to a committed summary.
 
 ## Rules that fall out
@@ -54,7 +54,7 @@ Describes the discipline that lets repos that feed each other (a data builder, a
 
 - Rebuilding under an existing tag.
 - Comparing releases by hash when hosts differ in the last bit.
-- A pin that exists in code but not in prose, or the reverse.
+- A second typed copy of a pin, in code or in prose: a repin misses one of them.
 - Treating a version bump as a number change, or the reverse.
 
 ## Verification

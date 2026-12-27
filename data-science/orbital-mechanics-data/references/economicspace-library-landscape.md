@@ -17,13 +17,13 @@ in the `economicspace-pipeline` skill:
 | 1 catalog | `modules/catalog.py` | install a pinned AsteroidCatalog release (built there from JPL SBDB + MP3C + SsODNet ssoBFT + NEOWISE IR diameters/albedos) |
 | 2 mineral_value | `modules/mineral_value.py` | install a pinned **spacevalue** price release; spacevalue (loggger101/spacevalue) prices the minerals each body contains (+ densities) at each destination from a recorded quote snapshot |
 | 3 transportation | `modules/transportation.py` | adapter over **spacecost**: launch / propellant / dv-segment / ops costs, fuel priced from the recorded snapshot `fuel-2026-10-17`; spacecost carries the literature-cited dv segment table (GEO, Mars MOI, NEA->NRHO Oberth capture) |
-| 4 calc | `modules/calc.py` | adapter over **spacemission** (loggger101/spacemission): rocket equation + cost cascade -> ranked profitability table. **Already hand-codes its own patched-conic / Hohmann dv** (`asteroid_transfer_dv_km_s(a_au,e,i_deg)`, canonical-unit heliocentric transfer, `synodic_period_yr`) |
+| 4 calc | `modules/calc.py` | adapter over **spacemission** (loggger101/spacemission): rocket equation + cost cascade -> ranked profitability table. **Already hand-codes its own patched-conic / Hohmann dv** in its `trajectory.py` (`asteroid_transfer_dv_km_s(a_au,e,i_deg)`, canonical-unit heliocentric transfer; `synodic_period_yr` is in `calc.py`) |
 
 Current deps (`requirements.txt`, 2026-12-24): `requests pandas numpy tqdm` plus spacecost, spacevalue and spacemission pinned
 by git tag (+ streamlit for the UI). yfinance is no longer one: quotes are recorded in spacecost/spacevalue.
 **None of the 17 starred repos are imported yet.** So this is a "what could plug in where"
-survey (as of 2026-10-26 the only borrowed code is root `orbital.py`'s `elements_to_state`, adapted from
-skyfield, for the dashboard's orbit diagram). The hand-coded dv means an external astrodynamics lib is a **cross-check / enrichment**,
+survey (as of 2026-12-26 the only borrowed code is `elements_to_state`, adapted from skyfield for the
+dashboard's orbit diagram; it is in **spaceview**'s `orbital.py`, with the Results page). The hand-coded dv means an external astrodynamics lib is a **cross-check / enrichment**,
 not a replacement -- and economicspace argues every release from bit-identity, so any new dep
 must be added to BOTH `requirements.txt` AND `requirements-lock.txt` (pinned) or it can move a
 float in the last bit.
@@ -76,7 +76,7 @@ The list contains five genuinely different ways to compute trajectories/dv/windo
 interchangeable. Full decision guide lives in the `astro-toolkit-selection` skill;
 summary here:
 
-1. **Closed-form patched conics** (economicspace's Stage 4, spacemission's `calc.py`): analytic two-body + SOI
+1. **Closed-form patched conics** (economicspace's Stage 4, spacemission's `trajectory.py`): analytic two-body + SOI
    patches -> instant, bit-reproducible dv budget + transfer time + phase angle. Right for
    ranking thousands of targets. Weakness: no third-body/perturbation fidelity.
 2. **Numerical propagation** (brahe RK4/SGP4, skyfield DE ephemerides): integrate the real force
