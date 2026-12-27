@@ -1,7 +1,7 @@
 ---
 name: economicspace-pipeline
 description: "Use on economicspace + sister repos (asteroid mining)."
-version: v0.15.0
+version: v0.16.0
 author: Hermes Agent (ported from starred-repo research)
 license: MIT
 platforms: [linux, macos, windows]
@@ -25,7 +25,7 @@ Says which repository owns what, how a change travels between them, and which mi
 
 Each repository's own `CLAUDE.md` is the authority for its traps, and wins over this skill. **Read-only default: never edit any of them unless explicitly asked.**
 
-> **Freshness.** Written against economicspace `24fb4f1` (master v1.109.0), spacemission `v0.3.0`, spacevalue `v0.11.0`, spaceruns `v0.2.6` and spacesheet `v0.2.7`, on 2026-12-26. Versions, pins and results below are a snapshot of that day: re-read `modules/*.py` and README before quoting one. The three project references below were re-checked the same day.
+> **Freshness.** Written against economicspace `24fb4f1` (master v1.109.0), spacemission `v0.3.0`, spacevalue `v0.11.0`, spaceruns `v0.2.6` and spacesheet `v0.2.7`, on 2026-12-26. Versions, pins and results below are a snapshot of that day: re-read `modules/*.py` and README before quoting one. The three project references below were re-checked the same day. The pins, the stamps, the Rust engine and the list of repositories were re-read later that day at `493df98` (master v1.112.0), with spacemission `v0.6.0`, spaceruns `v0.3.1` and spacesheet `v0.3.0`.
 
 ## Routing (read before acting)
 
@@ -42,12 +42,13 @@ Each repository's own `CLAUDE.md` is the authority for its traps, and wins over 
 | repository | owns | change it there when |
 |---|---|---|
 | **economicspace** | the four stage adapters, `master.py`, the launchers and dashboard, **the current numbers** (README), the release history (`versions.md`) | the pipeline around the model changes, or a pin moves |
-| **spacemission** | Stage 4: the model (`spacemission/calc.py`, with `settings.py` its config, `trajectory.py` the Delta-v, `cargo.py` what a load sells for), which inputs a run needs (`ready.py`), how the dashboard shows its settings (`dials.py`), the Rust engine (`rust/es_core`, ready made on each release), `verify.py`, `MODEL.md` | anything Stage 4 computes, reads or offers as a setting changes |
+| **spacemission** | Stage 4: the model (`spacemission/calc.py`, with `settings.py` its config, `trajectory.py` the Delta-v, `cargo.py` what a load sells for), which inputs a run needs (`ready.py`), how the dashboard shows its settings (`dials.py`), the Rust engine (`rust/es_core`, with a version and releases of its own), `verify.py`, `MODEL.md` | anything Stage 4 computes, reads or offers as a setting changes |
 | **spacevalue** | Stage 2's pricing (reference table, destinations, utility, demand, metal quotes), the `prices-*` releases and the code that installs one | a price, utility factor or market ceiling changes |
 | **spacecost** | Stage 3's tables, the delivery chains and downleg (`spacecost.delivery`), the fuel quotes | a vehicle, propellant, burn or cost row changes |
 | **AsteroidCatalog** | builds and publishes the Stage 1 catalog (`data-*` releases, whole and as the smaller pair Stage 1 installs) and the composition tables | a survey, a diameter rule or a taxonomy changes |
 | **spaceruns** | full Stage 4 runs: `runs.py` starts, checks and records them; `history/` holds the campaigns before it | a full-catalog run is wanted, or an old campaign is read |
 | **spacesheet** | one mission re-derived from the equations and held to its row; the tables frozen before master v1.59.0 (`frozen/`) | an equation changes, or an old cell is reproduced |
+| **spaceview** | the dashboard's Results page, which also opens any results file by itself | how results are shown changes |
 | **samebytes** | tree, host-parity, frame-comparison and docs checks, and the `.githooks/` | a shared check changes |
 | **quietlaunch** | the windowless dashboard launcher | the launcher misbehaves |
 | **starred-repos** | the audit of outside repos against the pipeline: findings F1 to F20, each with a probe | an outside library or dataset is proposed |
@@ -76,12 +77,12 @@ Nothing is built. `modules/` is a package and `master.py` a hand-written shim th
 | 1 | `modules/catalog.py` | downloads a published catalog, checks every byte | `data-2026-12-03b` | 1.13.0 |
 | 2 | `modules/mineral_value.py` | downloads published prices, installs one destination's table | `prices-2026-12-02c`, spacevalue `v0.11.0` | 1.25.0 |
 | 3 | `modules/transportation.py` | adapter over spacecost, fuel priced from a recorded snapshot | spacecost `v0.24.0` | 1.32.0 |
-| 4 | `modules/calc.py` | adapter over spacemission | spacemission `v0.3.0` | 1.50.1 |
+| 4 | `modules/calc.py` | adapter over spacemission | spacemission `v0.6.0`, engine `1.0.0` | 1.51.0 |
 
 - **`modules.calc` IS `spacemission.calc`**: the adapter puts the package's module in its own place in `sys.modules`, so a setting made through either name is the one the model reads. Never turn it into `import *`, which makes a second copy nothing reads.
 - **Aliases on `master`**: `CATALOG_CONFIG`, `MINERAL_CONFIG`, `TRANSPORT_CONFIG`, `CALC_CONFIG`; `build_asteroid_catalog`, `validate_minerals`, `validate_transport`. A name two modules bind to different objects is refused (`master.CONFIG` raises): read it from the module.
 - **`modules/_runtime.py` holds each package to its tag at import**: a stale one is reinstalled, and an editable, shadowed or non-git install is refused. So importing economicspace from another checkout can change the shared Python's packages, and a package under development belongs in a virtual environment of its own.
-- **Stage 4 runs from Rust by default**, bit-identical to the Python. The engine is a ready-made file on each spacemission release (Windows and Linux on x86-64, Linux on arm64), checked against the sha256 in `requirements-rust.txt` and fetched the first time Stage 4 loads; no machine needs a Rust toolchain unless it is another kind. `ECONOMICSPACE_RUST=0` forces Python, `=1` refuses to start without Rust. A harness that means Python must set `=0`.
+- **Stage 4 runs from Rust by default**, bit-identical to the Python. The engine is a ready-made file on a release of its own in spacemission, tagged `engine-X.Y.Z` (Windows and Linux on x86-64, Linux on arm64), checked against the sha256 in `requirements-rust.txt` and fetched the first time Stage 4 loads and when the engine moves; no machine needs a Rust toolchain unless it is another kind. `ECONOMICSPACE_RUST=0` forces Python, `=1` refuses to start without Rust. A harness that means Python must set `=0`. The model uses only the engine built from the Rust it names (a fingerprint, `es_core.SOURCE`), and `rust_engine` in a result's manifest says which one ran, or null for Python.
 - **The catalog on disk is split** since master v1.109.0: `asteroid_catalog.csv` has the 36 columns that are read (490 MB, was 2.5 GB) and `catalog_composition.csv` what each class is made of, one row a class. They are joined when the model loads them (`calc.with_composition`), so a program that reads the CSV itself finds no `comp_*` columns but `comp_class`. `full_catalog=True` installs every column; which form is on disk shows from the columns (`ready.split`).
 - **Never run Stage 1, 2 or 3 to test something else.** All three rebuild from pins, but each overwrites its CSVs, and Stage 2 installs ONE destination's table over whatever a baseline was measured on. Use `--stages 4`; if one must run, copy `asteroid_pipeline/*.csv` first.
 
@@ -94,14 +95,15 @@ Nothing is built. `modules/` is a package and `master.py` a hand-written shim th
 | a Stage 3 row | spacecost edit, contract bump if a value moved, tag, repin here. spacevalue (since 0.11.0) takes any spacecost that gives the freight costs its prices were built on, so only a row that moves those needs a spacevalue release beside it |
 | the catalog | AsteroidCatalog publishes; `catalog_release` moves here. It is a model change for the population: report a paired median, never the best row |
 
-- A package pin is typed in five places (`requirements.txt`, `PIP_SPEC` in `modules/_runtime.py`, and prose in README, CITATIONS.md and CLAUDE.md), and spacemission's also in `requirements-rust.txt`, with the checksums of that release's `SHA256SUMS`. Repin only once the release has its engine files: its CI takes about 20 minutes to publish them. `verify_docs.py` check 7 holds them together.
+- **A package's tag is typed once**, on its line in economicspace's `requirements.txt`: `modules/_runtime.py` reads it there and the documents name the file. `verify_docs.py` check 7 fails on a second copy. `requirements-rust.txt` names the engine's files with the checksums of its release's `SHA256SUMS`, and moves only when the engine does; check 7 holds it to `spacemission.ES_CORE_VERSION`.
+- **A spacemission release that changed the Rust** publishes the engine first: raise es_core's version, run `python rust/es_core/source_id.py --write`, merge, push the tag `engine-X.Y.Z`, wait for its files (its CI takes about 15 minutes), then push `vX.Y.Z`. One that did not is `vX.Y.Z` alone, which builds nothing, and a one-line repin. Run `--write` after any merge that touches the Rust too: the fingerprint moves and git does not say so.
 - **A name another repository reads is a contract.** Each package's `tests/test_consumer_contract.py` lists what its consumers reach; the names spacesheet and spaceruns read from economicspace are `WORKSHEET_READS` and `RUNS_READS` in `verify_docs.py`. Change the reader first.
 - Adding a destination touches all of them in order: economicspace's CLAUDE.md > Adding a destination.
 
 ## Versions
 
 - Each module's `pipeline_version` is stamped into every CSV it writes. **Changing any number a run produces means bumping it; a bump does not mean a number moved.** Comments, docstrings and console text are not output.
-- **The model has two numbers**: `pipeline_version` (the stamp, 1.50.1) and `spacemission.__version__` (the tag pinned here). A release that moves no number moves only the second. Stages 1 to 3 inherit or check their upstream's data contract the same way.
+- **The model has three numbers**: `pipeline_version` (the stamp, 1.51.0), `spacemission.__version__` (the tag pinned here) and `ES_CORE_VERSION` (the Rust engine it uses). A release that moves no result leaves the first alone. Stages 1 to 3 inherit or check their upstream's data contract the same way.
 - Read the MODULE, not just the number: mineral_value `1.7.1` is not calc `1.17.1`.
 - CSVs stamped `1.0.6`, `1.1.4` or `1.3.6` are untrustworthy: two parallel copies of the project shipped different code under each.
 - A release adds its note to `versions.md` in two places: Releases (what and the measurement) and Module changelogs (stamp, config fields, output columns). From calc 1.50.0 on, Stage 4's half is spacemission's `CHANGELOG.md`.
